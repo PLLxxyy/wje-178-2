@@ -20,12 +20,14 @@ export default function Header() {
     { path: '/my-classes', label: '我的团课' },
     { path: '/checkin', label: '入场核销' },
     { path: '/history', label: '历史记录' },
+    { path: '/equipment-repair', label: '器材报修' },
   ];
 
   const adminNavItems = [
     { path: '/admin/dashboard', label: '管理后台' },
     { path: '/admin/classes', label: '团课管理' },
     { path: '/admin/announcements', label: '公告管理' },
+    { path: '/admin/repairs', label: '报修管理' },
     { path: '/dashboard', label: '会员端' },
   ];
 

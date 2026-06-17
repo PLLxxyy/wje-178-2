@@ -10,9 +10,11 @@ import GroupClasses from './pages/GroupClasses';
 import MyClasses from './pages/MyClasses';
 import Checkin from './pages/Checkin';
 import History from './pages/History';
+import EquipmentRepair from './pages/EquipmentRepair';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminClasses from './pages/AdminClasses';
 import AdminAnnouncements from './pages/AdminAnnouncements';
+import AdminRepairs from './pages/AdminRepairs';
 
 export default function App() {
   return (
@@ -41,6 +43,9 @@ export default function App() {
       <Route path="/history" element={
         <ProtectedRoute><History /></ProtectedRoute>
       } />
+      <Route path="/equipment-repair" element={
+        <ProtectedRoute><EquipmentRepair /></ProtectedRoute>
+      } />
 
       <Route path="/admin/dashboard" element={
         <ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>
@@ -50,6 +55,9 @@ export default function App() {
       } />
       <Route path="/admin/announcements" element={
         <ProtectedRoute adminOnly><AdminAnnouncements /></ProtectedRoute>
+      } />
+      <Route path="/admin/repairs" element={
+        <ProtectedRoute adminOnly><AdminRepairs /></ProtectedRoute>
       } />
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

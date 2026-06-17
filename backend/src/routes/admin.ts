@@ -224,4 +224,46 @@ router.get('/members', authMiddleware, adminMiddleware, (req: AuthRequest, res: 
   }
 });
 
+// 获取所有报修记录（管理员）
+router.get('/repairs', authMiddleware, adminMiddleware, (req: AuthRequest, res: Response) => {
+  try {
+    const records = db.prepare(`
+      SELECT er.*, u.name as user_name, u.phone as user_phone
+      FROM equipment_repairs er
+      JOIN users u ON er.user_id = u.id
+      ORDER BY
+        CASE er.status WHEN 'pending' THEN 0 WHEN 'fixed' THEN 1 END,
+        er.created_at DESC
+    `).all();
+
+    res.json(records);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 标记报修已修复（管理员）
+router.put('/repairs/:id/fixed', authMiddleware, adminMiddleware, (req: AuthRequest, res: Response) => {
+  try {
+    const repairId = req.params.id;
+
+    const repair = db.prepare('SELECT * FROM equipment_repairs WHERE id = ?').get(repairId) as any;
+    if (!repair) {
+      res.status(404).json({ error: '报修记录不存在' });
+      return;
+    }
+
+    db.prepare(`
+      UPDATE equipment_repairs SET
+        status = 'fixed',
+        fixed_at = datetime('now', 'localtime')
+      WHERE id = ?
+    `).run(repairId);
+
+    res.json({ message: '已标记为已修复' });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 export default router;
